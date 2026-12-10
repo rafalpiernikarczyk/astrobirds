@@ -11,6 +11,7 @@
     --border-subtle: rgba(120, 155, 255, 0.22);
     --accent: #6ea8fe;
     --gold: #f5c26b;
+    --teal: #64dfdf;
     --text-main: #eef2ff;
     --text-muted: #9aa7c7;
   }
@@ -43,41 +44,41 @@
   .container {
     position: relative;
     z-index: 1;
-    max-width: 1380px;
+    max-width: 1640px;
     margin: 0 auto;
-    padding: 24px 20px 60px;
+    padding: 18px 16px 56px;
   }
 
   header {
     text-align: center;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
 
   header h1 {
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
     font-weight: 700;
     letter-spacing: 0.03em;
     background: linear-gradient(90deg, #ffffff, #9ec5fe, #f5c26b);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   header p {
     color: var(--text-muted);
-    font-size: 0.96rem;
-    max-width: 720px;
-    margin: 0 auto 10px;
-    line-height: 1.5;
+    font-size: 0.94rem;
+    max-width: 740px;
+    margin: 0 auto 8px;
+    line-height: 1.45;
   }
 
   .author-badge {
     display: inline-block;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     color: var(--gold);
     background: rgba(245, 194, 107, 0.1);
     border: 1px solid rgba(245, 194, 107, 0.3);
-    padding: 5px 14px;
+    padding: 4px 14px;
     border-radius: 999px;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -88,8 +89,8 @@
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: 16px;
-    padding: 18px 24px 22px;
-    margin-bottom: 24px;
+    padding: 14px 22px 18px;
+    margin-bottom: 18px;
     backdrop-filter: blur(10px);
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
   }
@@ -98,8 +99,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
-    font-size: 0.84rem;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
     color: var(--text-muted);
     flex-wrap: wrap;
     gap: 8px;
@@ -109,16 +110,16 @@
     background: rgba(110, 168, 254, 0.14);
     border: 1px solid rgba(110, 168, 254, 0.35);
     color: var(--accent);
-    padding: 4px 10px;
+    padding: 3px 10px;
     border-radius: 999px;
     font-weight: 600;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .timeline-track-area {
     position: relative;
-    height: 74px;
-    margin: 8px 16px 2px;
+    height: 70px;
+    margin: 6px 16px 0;
     display: flex;
     align-items: center;
   }
@@ -160,7 +161,7 @@
     border: 3px solid var(--accent);
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
     transition: all 0.25s ease;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
 
   .timeline-node.active .dot {
@@ -187,7 +188,7 @@
     white-space: nowrap;
   }
 
-  /* Główna karta obiektu - układ kinowy z dużym zdjęciem na pełną szerokość */
+  /* Główna karta obiektu - powiększony widok kinowy */
   .showcase {
     display: flex;
     flex-direction: column;
@@ -203,8 +204,8 @@
     position: relative;
     background: #020308;
     width: 100%;
-    min-height: 460px;
-    max-height: 76vh;
+    min-height: 540px;
+    max-height: 85vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -213,9 +214,9 @@
 
   .image-stage img {
     width: 100%;
-    height: 74vh;
-    min-height: 440px;
-    max-height: 820px;
+    height: 83vh;
+    min-height: 520px;
+    max-height: 980px;
     object-fit: contain;
     background: #020308;
     display: block;
@@ -292,7 +293,7 @@
 
   .info-top-grid {
     display: grid;
-    grid-template-columns: 1fr 1.25fr 1.25fr;
+    grid-template-columns: 1.05fr 1.2fr 1.2fr;
     gap: 20px;
     align-items: stretch;
   }
@@ -302,9 +303,12 @@
       grid-template-columns: 1fr;
       gap: 16px;
     }
+    .image-stage {
+      min-height: 360px;
+    }
     .image-stage img {
-      height: 55vh;
-      min-height: 300px;
+      height: 62vh;
+      min-height: 340px;
     }
   }
 
@@ -344,11 +348,17 @@
 
   .metric-box {
     flex: 1;
-    min-width: 145px;
+    min-width: 140px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
     padding: 10px 12px;
+  }
+
+  .metric-box.location-box {
+    flex-basis: 100%;
+    background: rgba(100, 223, 223, 0.06);
+    border-color: rgba(100, 223, 223, 0.22);
   }
 
   .metric-box .label {
@@ -359,9 +369,13 @@
   }
 
   .metric-box .value {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 700;
     color: var(--gold);
+  }
+
+  .metric-box.location-box .value {
+    color: var(--teal);
   }
 
   .story-card {
@@ -459,8 +473,8 @@
   }
 
   .lightbox img {
-    max-width: 96vw;
-    max-height: 94vh;
+    max-width: 98vw;
+    max-height: 96vh;
     object-fit: contain;
     border-radius: 8px;
     box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
@@ -499,7 +513,7 @@
 <div class="container">
   <header>
     <h1>Wehikuł Czasu Głębokiego Kosmosu</h1>
-    <p>Każde zdjęcie to zapis przeszłości. Wybierz obiekt na osi odległości, poznaj jego budowę i sprawdź, co działo się na Ziemi, gdy te fotony wyruszały w drogę.</p>
+    <p>Każde zdjęcie to zapis przeszłości. Wybierz obiekt na osi odległości, poznaj jego położenie we Wszechświecie i sprawdź, co działo się na Ziemi, gdy te fotony wyruszały w drogę.</p>
     <div class="author-badge">Autor zdjęć: Rafał Piernikarczyk</div>
   </header>
 
@@ -536,6 +550,10 @@
           </div>
 
           <div class="metrics-row">
+            <div class="metric-box location-box">
+              <span class="label">Położenie w kosmosie</span>
+              <span class="value" id="objLocation"></span>
+            </div>
             <div class="metric-box">
               <span class="label">Odległość od Ziemi</span>
               <span class="value" id="objDistance"></span>
@@ -589,6 +607,7 @@
       name: "Plejady (Siedem Sióstr)",
       type: "Gromada otwarta",
       constellation: "Gwiazdozbiór Byka",
+      location: "Nasza Galaktyka (Droga Mleczna) • Ramię Oriona (Lokalne)",
       distanceLy: 444,
       distanceLabel: "444 lata świetlne",
       epochLabel: "ok. 1582 r. n.e.",
@@ -602,6 +621,7 @@
       name: "Mgławica Ameryka Północna",
       type: "Mgławica emisyjna",
       constellation: "Gwiazdozbiór Łabędzia",
+      location: "Nasza Galaktyka (Droga Mleczna) • Ramię Oriona (Lokalne)",
       distanceLy: 2590,
       distanceLabel: "2 590 lat świetlnych",
       epochLabel: "ok. 564 r. p.n.e.",
@@ -614,12 +634,13 @@
       catalog: "IC 1805",
       name: "Mgławica Serce",
       type: "Mgławica emisyjna",
-      constellation: "Gwiazdozbiór Kasjopei (Ramię Perseusza)",
+      constellation: "Gwiazdozbiór Kasjopei",
+      location: "Nasza Galaktyka (Droga Mleczna) • Ramię Perseusza",
       distanceLy: 7500,
       distanceLabel: "7 500 lat świetlnych",
       epochLabel: "ok. 5470 r. p.n.e.",
       file: "ic1805.jpg",
-      about: "Potężny żłobek gwiazdowy w Ramieniu Perseusza naszej Galaktyki. Za świecenie gazu odpowiada młoda gromada Melotte 15 w samym centrum mgławicy, której masywne gwiazdy rzeźbią filary pyłu silnym promieniowaniem.",
+      about: "Potężny żłobek gwiazdowy w sąsiednim Ramieniu Perseusza naszej Galaktyki. Za świecenie gazu odpowiada młoda gromada Melotte 15 w samym centrum mgławicy, której masywne gwiazdy rzeźbią filary pyłu silnym promieniowaniem.",
       history: "Fotony opuściły mgławicę około 5470 r. p.n.e. – w epoce neolitu, kiedy w Europie Środkowej pojawiały się pierwsze osady rolnicze, a w Mezopotamii rodziły się najstarsze cywilizacje."
     },
     {
@@ -627,7 +648,8 @@
       catalog: "Messier 31 (M31, M32, M110)",
       name: "Galaktyka Andromedy",
       type: "Galaktyka spiralna",
-      constellation: "Gwiazdozbiór Andromedy (Grupa Lokalna)",
+      constellation: "Gwiazdozbiór Andromedy",
+      location: "Poza naszą Galaktyką • Grupa Lokalna Galaktyk",
       distanceLy: 2540000,
       distanceLabel: "2,54 mln lat świetlnych",
       epochLabel: "Plejstocen (2,54 mln lat temu)",
@@ -641,6 +663,7 @@
       name: "Galaktyka Bodego i Galaktyka Cygaro",
       type: "Para oddziałujących galaktyk",
       constellation: "Gwiazdozbiór Wielkiej Niedźwiedzicy",
+      location: "Poza naszą Galaktyką • Grupa Galaktyk M81",
       distanceLy: 12000000,
       distanceLabel: "12 mln lat świetlnych",
       epochLabel: "Miocen (12 mln lat temu)",
@@ -664,6 +687,7 @@
   const objCatalog = document.getElementById("objCatalog");
   const objName = document.getElementById("objName");
   const objMeta = document.getElementById("objMeta");
+  const objLocation = document.getElementById("objLocation");
   const objDistance = document.getElementById("objDistance");
   const objEpoch = document.getElementById("objEpoch");
   const objAbout = document.getElementById("objAbout");
@@ -711,6 +735,7 @@
     objCatalog.textContent = obj.catalog;
     objName.textContent = obj.name;
     objMeta.textContent = `${obj.type} • ${obj.constellation}`;
+    objLocation.textContent = obj.location;
     objDistance.textContent = obj.distanceLabel;
     objEpoch.textContent = obj.epochLabel;
     objAbout.textContent = obj.about;
