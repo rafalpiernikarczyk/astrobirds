@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wehikuł Czasu Głębokiego Kosmosu – Fot. Rafał Piernikarczyk</title>
+<style>
+  :root {
+    --bg-deep: #05070d;
+    --bg-card: rgba(14, 19, 34, 0.88);
+    --border-subtle: rgba(120, 155, 255, 0.22);
+    --accent: #6ea8fe;
+    --gold: #f5c26b;
+    --text-main: #eef2ff;
+    --text-muted: #9aa7c7;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  #starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  header h1 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: linear-gradient(90deg, #ffffff, #9ec5fe, #f5c26b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    max-width: 720px;
+    margin: 0 auto 10px;
+    line-height: 1.5;
+  }
+
+  .author-badge {
+    display: inline-block;
+    font-size: 0.84rem;
+    color: var(--gold);
+    background: rgba(245, 194, 107, 0.1);
+    border: 1px solid rgba(245, 194, 107, 0.3);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* Pasek osi czasu */
+  .timeline-wrapper {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 18px 24px 22px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .timeline-badge {
+    background: rgba(110, 168, 254, 0.14);
+    border: 1px solid rgba(110, 168, 254, 0.35);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+
+  .timeline-track-area {
+    position: relative;
+    height: 74px;
+    margin: 8px 16px 2px;
+    display: flex;
+    align-items: center;
+  }
+
+  .timeline-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #4ea8de, #80ffdb, #f5c26b, #ff6b6b);
+    border-radius: 3px;
+    opacity: 0.65;
+  }
+
+  .timeline-node {
+    position: absolute;
+    transform: translateX(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-muted);
+    transition: transform 0.2s ease, color 0.2s ease;
+    padding: 6px;
+  }
+
+  .timeline-node:hover {
+    color: #fff;
+    transform: translateX(-50%) scale(1.08);
+  }
+
+  .timeline-node .dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #10172a;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    transition: all 0.25s ease;
+    margin-bottom: 8px;
+  }
+
+  .timeline-node.active .dot {
+    width: 22px;
+    height: 22px;
+    background: var(--gold);
+    border-color: #fff;
+    box-shadow: 0 0 18px var(--gold);
+  }
+
+  .timeline-node .node-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .timeline-node.active .node-label {
+    color: var(--gold);
+  }
+
+  .timeline-node .node-dist {
+    font-size: 0.7rem;
+    opacity: 0.8;
+    white-space: nowrap;
+  }
+
+  /* Główna karta obiektu - układ kinowy z dużym zdjęciem na pełną szerokość */
+  .showcase {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  .image-stage {
+    position: relative;
+    background: #020308;
+    width: 100%;
+    min-height: 460px;
+    max-height: 76vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .image-stage img {
+    width: 100%;
+    height: 74vh;
+    min-height: 440px;
+    max-height: 820px;
+    object-fit: contain;
+    background: #020308;
+    display: block;
+    cursor: zoom-in;
+    transition: opacity 0.3s ease;
+  }
+
+  .photo-credit-watermark {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background: rgba(5, 7, 13, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(238, 242, 255, 0.88);
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+  }
+
+  .stage-actions {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stage-btn {
+    background: rgba(10, 14, 26, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .stage-btn:hover {
+    background: rgba(110, 168, 254, 0.3);
+    border-color: var(--accent);
+  }
+
+  .image-fallback {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--text-muted);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .image-fallback code {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: var(--gold);
+    font-size: 0.9rem;
+  }
+
+  /* Dolny panel informacyjny pod zdjęciem */
+  .info-panel {
+    padding: 24px 30px 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .info-top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1.25fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 1060px) {
+    .info-top-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .image-stage img {
+      height: 55vh;
+      min-height: 300px;
+    }
+  }
+
+  .info-title-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .catalog-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .info-title-block h2 {
+    font-size: 1.55rem;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+
+  .constellation {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+
+  .metrics-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .metric-box {
+    flex: 1;
+    min-width: 145px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+
+  .metric-box .label {
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .metric-box .value {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .story-card {
+    border-radius: 0 12px 12px 0;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .object-about {
+    background: rgba(110, 168, 254, 0.08);
+    border-left: 3px solid var(--accent);
+  }
+
+  .object-about h3 {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .earth-history {
+    background: linear-gradient(135deg, rgba(110, 168, 254, 0.08), rgba(245, 194, 107, 0.09));
+    border-left: 3px solid var(--gold);
+  }
+
+  .earth-history h3 {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .story-card p {
+    font-size: 0.93rem;
+    line-height: 1.56;
+    color: var(--text-main);
+  }
+
+  .nav-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-btn {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: var(--accent);
+    color: #05070d;
+    border-color: var(--accent);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .step-indicator {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Pełnoekranowy podgląd (Lightbox) */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 4, 10, 0.96);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 94vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  footer .copyright {
+    color: var(--text-main);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+
+<div class="container">
+  <header>
+    <h1>Wehikuł Czasu Głębokiego Kosmosu</h1>
+    <p>Każde zdjęcie to zapis przeszłości. Wybierz obiekt na osi odległości, poznaj jego budowę i sprawdź, co działo się na Ziemi, gdy te fotony wyruszały w drogę.</p>
+    <div class="author-badge">Autor zdjęć: Rafał Piernikarczyk</div>
+  </header>
+
+  <section class="timeline-wrapper" aria-label="Kosmiczna oś odległości">
+    <div class="timeline-header">
+      <span>Bliskie sąsiedztwo (Droga Mleczna)</span>
+      <span class="timeline-badge">Kosmiczna oś odległości</span>
+      <span>Odległe galaktyki</span>
+    </div>
+    <div class="timeline-track-area" id="timelineTrack">
+      <div class="timeline-line"></div>
+    </div>
+  </section>
+
+  <main class="showcase">
+    <div class="image-stage">
+      <img id="astroImage" src="" alt="Obiekt głębokiego kosmosu – fot. Rafał Piernikarczyk" title="Kliknij, aby powiększyć na pełny ekran">
+      <div class="photo-credit-watermark">&copy; Rafał Piernikarczyk</div>
+      <div class="image-fallback" id="imageFallback">
+        <p>Brak pliku obrazu: <code id="expectedFilename"></code></p>
+      </div>
+      <div class="stage-actions">
+        <button class="stage-btn" id="fullscreenBtn" type="button">Pełny ekran</button>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="info-top-grid">
+        <div class="info-title-block">
+          <div>
+            <span class="catalog-tag" id="objCatalog"></span>
+            <h2 id="objName"></h2>
+            <div class="constellation" id="objMeta"></div>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-box">
+              <span class="label">Odległość od Ziemi</span>
+              <span class="value" id="objDistance"></span>
+            </div>
+            <div class="metric-box">
+              <span class="label">Moment emisji</span>
+              <span class="value" id="objEpoch"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-card object-about">
+          <h3>O obiekcie</h3>
+          <p id="objAbout"></p>
+        </div>
+
+        <div class="story-card earth-history">
+          <h3>Co działo się wtedy na Ziemi?</h3>
+          <p id="objHistory"></p>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn">&larr; Bliżej Ziemi</button>
+        <span class="step-indicator" id="stepIndicator"></span>
+        <button class="nav-btn" id="nextBtn">Głębiej w kosmos &rarr;</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="copyright">Wszystkie fotografie głębokiego kosmosu: &copy; Rafał Piernikarczyk</div>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">Zamknij (ESC)</button>
+  <img id="lightboxImg" src="" alt="Powiększenie obiektu – fot. Rafał Piernikarczyk">
+</div>
+
+<script>
+  /* ============================================================================
+     BAZA OBIEKTÓW – TUTAJ DOPISUJEMY KOLEJNE ZDJĘCIA (POSORTOWANE OD NAJBLIŻSZEGO)
+     Aby dodać nowy obiekt, wystarczy wkleić ten plik w czacie razem z nowymi
+     zdjęciami – uzupełnię tę listę automatycznie i wygeneruję zaktualizowany plik.
+     ============================================================================ */
+  const objects = [
+    {
+      id: "m45",
+      catalog: "Messier 45 (M45)",
+      name: "Plejady (Siedem Sióstr)",
+      type: "Gromada otwarta",
+      constellation: "Gwiazdozbiór Byka",
+      distanceLy: 444,
+      distanceLabel: "444 lata świetlne",
+      epochLabel: "ok. 1582 r. n.e.",
+      file: "m45.jpg",
+      about: "Najbardziej znana gromada otwarta na niebie, złożona z ponad tysiąca młodych, gorących błękitnych gwiazd otoczonych subtelną mgławicą refleksyjną z pyłu międzygwiazdowego, rozpraszającą ich światło.",
+      history: "Obraz widoczny na zdjęciu pochodzi z okolic 1582 roku – z czasów panowania Stefana Batorego, gdy w Europie wprowadzano kalendarz gregoriański, a Galileusz był jeszcze nastolatkiem."
+    },
+    {
+      id: "ngc7000",
+      catalog: "NGC 7000",
+      name: "Mgławica Ameryka Północna",
+      type: "Mgławica emisyjna",
+      constellation: "Gwiazdozbiór Łabędzia",
+      distanceLy: 2590,
+      distanceLabel: "2 590 lat świetlnych",
+      epochLabel: "ok. 564 r. p.n.e.",
+      file: "ngc7000.jpg",
+      about: "Rozległy obłok zjonizowanego wodoru (obszar H II) o średnicy około 100 lat świetlnych. Charakterystyczny kształt kontynentu nadają mu ciemne pasma chłodnego pyłu przesłaniające świecący gaz.",
+      history: "Fotony wyruszyły w drogę około 564 r. p.n.e. – w epoce starożytnej Grecji (czasy Pitagorasa), gdy na terenach dzisiejszej Polski rozwijała się osada w Biskupinie."
+    },
+    {
+      id: "ic1805",
+      catalog: "IC 1805",
+      name: "Mgławica Serce",
+      type: "Mgławica emisyjna",
+      constellation: "Gwiazdozbiór Kasjopei (Ramię Perseusza)",
+      distanceLy: 7500,
+      distanceLabel: "7 500 lat świetlnych",
+      epochLabel: "ok. 5470 r. p.n.e.",
+      file: "ic1805.jpg",
+      about: "Potężny żłobek gwiazdowy w Ramieniu Perseusza naszej Galaktyki. Za świecenie gazu odpowiada młoda gromada Melotte 15 w samym centrum mgławicy, której masywne gwiazdy rzeźbią filary pyłu silnym promieniowaniem.",
+      history: "Fotony opuściły mgławicę około 5470 r. p.n.e. – w epoce neolitu, kiedy w Europie Środkowej pojawiały się pierwsze osady rolnicze, a w Mezopotamii rodziły się najstarsze cywilizacje."
+    },
+    {
+      id: "m31",
+      catalog: "Messier 31 (M31, M32, M110)",
+      name: "Galaktyka Andromedy",
+      type: "Galaktyka spiralna",
+      constellation: "Gwiazdozbiór Andromedy (Grupa Lokalna)",
+      distanceLy: 2540000,
+      distanceLabel: "2,54 mln lat świetlnych",
+      epochLabel: "Plejstocen (2,54 mln lat temu)",
+      file: "m31.jpg",
+      about: "Największa galaktyka Grupy Lokalnej, licząca około biliona gwiazd i rozciągająca się na ponad 220 tysięcy lat świetlnych. W kadrze widoczne są również jej dwie karłowate galaktyki satelitarne: M32 oraz M110.",
+      history: "Fotony opuściły Andromedę w plejstocenie (epoce lodowcowej) – w czasach, gdy w Afryce pojawiały się pierwsze gatunki z rodzaju Homo (np. Homo habilis) i zaczynano wytwarzać najprostsze narzędzia kamienne."
+    },
+    {
+      id: "m81",
+      catalog: "Messier 81 i Messier 82",
+      name: "Galaktyka Bodego i Galaktyka Cygaro",
+      type: "Para oddziałujących galaktyk",
+      constellation: "Gwiazdozbiór Wielkiej Niedźwiedzicy",
+      distanceLy: 12000000,
+      distanceLabel: "12 mln lat świetlnych",
+      epochLabel: "Miocen (12 mln lat temu)",
+      file: "m81.jpg",
+      about: "Słynna para sąsiadujących galaktyk związanych grawitacyjnie. M81 (po prawej) to klasyczna galaktyka spiralna o wyraźnych ramionach, natomiast w M82 (po lewej) bliskie przejście wywołało gwałtowną falę narodzin nowych gwiazd.",
+      history: "Fotony wyruszyły w epoce miocenu – po Ziemi wędrowały wtedy mastodonty, deinoteria i pierwsze wielkie małpy człekokształtne, a Morze Bałtyckie jeszcze nie istniało."
+    }
+    /* [NOWE_OBIEKTY_TUTAJ] */
+  ];
+  /* ============================================================================ */
+
+  objects.sort((a, b) => a.distanceLy - b.distanceLy);
+
+  let currentIndex = 0;
+
+  const track = document.getElementById("timelineTrack");
+  const astroImage = document.getElementById("astroImage");
+  const imageFallback = document.getElementById("imageFallback");
+  const expectedFilename = document.getElementById("expectedFilename");
+
+  const objCatalog = document.getElementById("objCatalog");
+  const objName = document.getElementById("objName");
+  const objMeta = document.getElementById("objMeta");
+  const objDistance = document.getElementById("objDistance");
+  const objEpoch = document.getElementById("objEpoch");
+  const objAbout = document.getElementById("objAbout");
+  const objHistory = document.getElementById("objHistory");
+  const stepIndicator = document.getElementById("stepIndicator");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const fullscreenBtn = document.getElementById("fullscreenBtn");
+  const lightboxClose = document.getElementById("lightboxClose");
+
+  const logs = objects.map(o => Math.log10(o.distanceLy));
+  const minLog = Math.min(...logs);
+  const maxLog = Math.max(...logs);
+
+  function buildTimeline() {
+    objects.forEach((obj, idx) => {
+      const norm = maxLog === minLog ? 0.5 : (Math.log10(obj.distanceLy) - minLog) / (maxLog - minLog);
+      const percent = 6 + norm * 88;
+
+      const btn = document.createElement("button");
+      btn.className = "timeline-node";
+      btn.style.left = percent + "%";
+      btn.dataset.index = idx;
+      btn.innerHTML = `
+        <span class="dot"></span>
+        <span class="node-label">${obj.id.toUpperCase()}</span>
+        <span class="node-dist">${obj.distanceLabel}</span>
+      `;
+      btn.addEventListener("click", () => selectObject(idx));
+      track.appendChild(btn);
+    });
+  }
+
+  function selectObject(idx) {
+    currentIndex = idx;
+    const obj = objects[idx];
+
+    document.querySelectorAll(".timeline-node").forEach((node, i) => {
+      node.classList.toggle("active", i === idx);
+    });
+
+    objCatalog.textContent = obj.catalog;
+    objName.textContent = obj.name;
+    objMeta.textContent = `${obj.type} • ${obj.constellation}`;
+    objDistance.textContent = obj.distanceLabel;
+    objEpoch.textContent = obj.epochLabel;
+    objAbout.textContent = obj.about;
+    objHistory.textContent = obj.history;
+    stepIndicator.textContent = `${idx + 1} / ${objects.length}`;
+
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === objects.length - 1;
+
+    imageFallback.style.display = "none";
+    astroImage.style.display = "block";
+    expectedFilename.textContent = obj.file;
+    astroImage.src = obj.file;
+  }
+
+  function openLightbox() {
+    if (astroImage.style.display === "none") return;
+    lightboxImg.src = astroImage.src;
+    lightbox.classList.add("open");
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+  }
+
+  astroImage.addEventListener("click", openLightbox);
+  fullscreenBtn.addEventListener("click", openLightbox);
+  lightbox.addEventListener("click", closeLightbox);
+  lightboxClose.addEventListener("click", closeLightbox);
+
+  astroImage.addEventListener("error", () => {
+    astroImage.style.display = "none";
+    imageFallback.style.display = "flex";
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentIndex > 0) selectObject(currentIndex - 1);
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (currentIndex < objects.length - 1) selectObject(currentIndex + 1);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft" && currentIndex > 0) selectObject(currentIndex - 1);
+    if (e.key === "ArrowRight" && currentIndex < objects.length - 1) selectObject(currentIndex + 1);
+  });
+
+  const canvas = document.getElementById("starfield");
+  const ctx = canvas.getContext("2d");
+  let stars = [];
+
+  function initStars() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    stars = Array.from({ length: 140 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.4 + 0.3,
+      alpha: Math.random() * 0.7 + 0.2,
+      speed: Math.random() * 0.15 + 0.03
+    }));
+  }
+
+  function animateStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const s of stars) {
+      s.x -= s.speed * (1 + currentIndex * 0.4);
+      if (s.x < 0) s.x = canvas.width;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(220, 232, 255, ${s.alpha})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(animateStars);
+  }
+
+  window.addEventListener("resize", initStars);
+  initStars();
+  animateStars();
+  buildTimeline();
+  selectObject(0);
+</script>
+</body>
+</html>
