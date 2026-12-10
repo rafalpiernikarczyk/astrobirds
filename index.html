@@ -104,10 +104,16 @@
     font-size: 0.78rem;
   }
 
+  .timeline-scroll {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
   .timeline-track-area {
     position: relative;
-    height: 82px;
-    margin: 6px 24px 0;
+    height: 84px;
+    min-width: 960px;
+    margin: 6px 36px 0;
   }
 
   .timeline-line {
@@ -134,13 +140,18 @@
     align-items: center;
     color: var(--text-muted);
     transition: transform 0.2s ease, color 0.2s ease;
-    padding: 0 6px 6px;
+    padding: 0 4px 6px;
     z-index: 2;
   }
 
   .timeline-node:hover {
     color: #fff;
     transform: translateX(-50%) scale(1.06);
+    z-index: 5;
+  }
+
+  .timeline-node.active {
+    z-index: 4;
   }
 
   .timeline-node .dot-wrap {
@@ -152,8 +163,8 @@
   }
 
   .timeline-node .dot {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     background: #10172a;
     border: 3px solid var(--accent);
@@ -162,15 +173,15 @@
   }
 
   .timeline-node.active .dot {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
     background: var(--gold);
     border-color: #fff;
     box-shadow: 0 0 18px var(--gold);
   }
 
   .timeline-node .node-label {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 700;
     white-space: nowrap;
     line-height: 1.25;
@@ -182,7 +193,7 @@
   }
 
   .timeline-node .node-dist {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     opacity: 0.85;
     white-space: nowrap;
     line-height: 1.2;
@@ -522,8 +533,10 @@
       <span class="timeline-badge">Kosmiczna oś odległości</span>
       <span>Odległe galaktyki</span>
     </div>
-    <div class="timeline-track-area" id="timelineTrack">
-      <div class="timeline-line"></div>
+    <div class="timeline-scroll">
+      <div class="timeline-track-area" id="timelineTrack">
+        <div class="timeline-line"></div>
+      </div>
     </div>
   </section>
 
@@ -602,6 +615,7 @@
   const objects = [
     {
       id: "m45",
+      shortLabel: "M45",
       catalog: "Messier 45 (M45)",
       name: "Plejady (Siedem Sióstr)",
       type: "Gromada otwarta",
@@ -615,7 +629,53 @@
       history: "Obraz widoczny na zdjęciu pochodzi z okolic 1582 roku – z czasów panowania Stefana Batorego, gdy w Europie wprowadzano kalendarz gregoriański, a Galileusz był jeszcze nastolatkiem."
     },
     {
+      id: "m44",
+      shortLabel: "M44",
+      catalog: "Messier 44 (M44 / NGC 2632)",
+      name: "Gromada Żłóbek (Ul)",
+      type: "Gromada otwarta",
+      constellation: "Gwiazdozbiór Raka",
+      location: "Nasza Galaktyka (Droga Mleczna) • Ramię Oriona (Lokalne)",
+      distanceLy: 577,
+      distanceLabel: "577 lat świetlnych",
+      epochLabel: "ok. 1449 r. n.e.",
+      file: "m44.jpg",
+      about: "Jedna z najbliższych i najjaśniejszych gromad otwartych widocznych z Ziemi, licząca około tysiąca gwiazd w wieku blisko 600 milionów lat. W starożytności była znana jako mglista plamka w centrum gwiazdozbioru Raka.",
+      history: "Fotony opuściły gromadę około 1449 roku – w późnym średniowieczu, za panowania Kazimierza IV Jagiellończyka, na kilka lat przed wynalezieniem druku przez Jana Gutenberga."
+    },
+    {
+      id: "ngc1499",
+      shortLabel: "NGC 1499",
+      catalog: "NGC 1499",
+      name: "Mgławica Kalifornia",
+      type: "Mgławica emisyjna",
+      constellation: "Gwiazdozbiór Perseusza",
+      location: "Nasza Galaktyka (Droga Mleczna) • Ramię Oriona (Lokalne)",
+      distanceLy: 1000,
+      distanceLabel: "1 000 lat świetlnych",
+      epochLabel: "ok. 1026 r. n.e.",
+      file: "ngc1499.jpg",
+      about: "Rozciągający się na blisko 100 lat świetlnych obłok świecącego wodoru, przypominający kształtem wybrzeże Kalifornii. Gaz pobudza do świecenia pobliska, niezwykle gorąca gwiazda uciekająca Xi Persei (Menkib).",
+      history: "Fotony wyruszyły w drogę około 1026 roku – tuż po koronacji Bolesława Chrobrego i Mieszka II, w czasach pierwszych Piastów i rozkwitu państwa polskiego."
+    },
+    {
+      id: "ic405",
+      shortLabel: "IC 405",
+      catalog: "IC 405 (Caldwell 31)",
+      name: "Mgławica Płonąca Gwiazda",
+      type: "Mgławica emisyjno-refleksyjna",
+      constellation: "Gwiazdozbiór Woźnicy",
+      location: "Nasza Galaktyka (Droga Mleczna) • Ramię Oriona (Lokalne)",
+      distanceLy: 1500,
+      distanceLabel: "1 500 lat świetlnych",
+      epochLabel: "ok. 526 r. n.e.",
+      file: "ic405.jpg",
+      about: "Niezwykła mgławica otaczająca uciekającą, błękitną gwiazdę AE Aurigae, która pędzi przez obłok gazu i pyłu z prędkością ponad 100 km/s. Łączy czerwoną emisję zjonizowanego wodoru z błękitnym blaskiem odbijanym przez pył.",
+      history: "Fotony wyruszyły około 526 roku n.e. – w epoce wielkiej wędrówki ludów, na początku wczesnego średniowiecza w Europie i za panowania cesarza Justyniana I w Bizancjum."
+    },
+    {
       id: "ngc7000",
+      shortLabel: "NGC 7000",
       catalog: "NGC 7000",
       name: "Mgławica Ameryka Północna",
       type: "Mgławica emisyjna",
@@ -630,6 +690,7 @@
     },
     {
       id: "ic1805",
+      shortLabel: "IC 1805",
       catalog: "IC 1805",
       name: "Mgławica Serce",
       type: "Mgławica emisyjna",
@@ -643,7 +704,38 @@
       history: "Fotony opuściły mgławicę około 5470 r. p.n.e. – w epoce neolitu, kiedy w Europie Środkowej pojawiały się pierwsze osady rolnicze, a w Mezopotamii rodziły się najstarsze cywilizacje."
     },
     {
+      id: "ngc869",
+      shortLabel: "NGC 869/884",
+      catalog: "NGC 869 i NGC 884 (h i χ Persei)",
+      name: "Podwójna Gromada w Perseuszu",
+      type: "Para gromad otwartych",
+      constellation: "Gwiazdozbiór Perseusza",
+      location: "Nasza Galaktyka (Droga Mleczna) • Ramię Perseusza",
+      distanceLy: 7500,
+      distanceLabel: "7 500 lat świetlnych",
+      epochLabel: "ok. 5470 r. p.n.e.",
+      file: "ngc869_ngc884.jpg",
+      about: "Dwie bliskie sobie, bogate gromady otwarte pełne młodych nadolbrzymów o wieku zaledwie około 13 milionów lat. Oddalone od siebie o kilkaset lat świetlnych, w dobrych warunkach są widoczne nawet gołym okiem.",
+      history: "Światło obu gromad wyruszyło około 5470 r. p.n.e. – w młodszej epoce kamienia (neolicie), gdy ludzie oswajali pierwsze zwierzęta hodowlane i budowali osady nad wielkimi rzekami."
+    },
+    {
+      id: "ic1848",
+      shortLabel: "IC 1848",
+      catalog: "IC 1848 (Westerhout 5)",
+      name: "Mgławica Dusza",
+      type: "Mgławica emisyjna",
+      constellation: "Gwiazdozbiór Kasjopei",
+      location: "Nasza Galaktyka (Droga Mleczna) • Ramię Perseusza",
+      distanceLy: 7500,
+      distanceLabel: "7 500 lat świetlnych",
+      epochLabel: "ok. 5470 r. p.n.e.",
+      file: "ic1848.jpg",
+      about: "Sąsiadka Mgławicy Serce tworząca z nią słynny kompleks „Serce i Dusza”. W jej wnętrzu kryją się gęste obłoki molekularne oraz młode gromady gwiazd, których wiatr gwiazdowy wydrążył rozległe kawerny w świecącym gazie.",
+      history: "Fotony opuściły tę mgławicę około 5470 r. p.n.e. – w czasach neolitu, kiedy pierwsi rolnicy na ziemiach polskich karczowali puszcze i zakładali stałe osady."
+    },
+    {
       id: "m31",
+      shortLabel: "M31",
       catalog: "Messier 31 (M31, M32, M110)",
       name: "Galaktyka Andromedy",
       type: "Galaktyka spiralna",
@@ -657,7 +749,23 @@
       history: "Fotony opuściły Andromedę w plejstocenie (epoce lodowcowej) – w czasach, gdy w Afryce pojawiały się pierwsze gatunki z rodzaju Homo (np. Homo habilis) i zaczynano wytwarzać najprostsze narzędzia kamienne."
     },
     {
+      id: "m33",
+      shortLabel: "M33",
+      catalog: "Messier 33 (NGC 598)",
+      name: "Galaktyka Trójkąta",
+      type: "Galaktyka spiralna",
+      constellation: "Gwiazdozbiór Trójkąta",
+      location: "Poza naszą Galaktyką • Grupa Lokalna Galaktyk",
+      distanceLy: 2730000,
+      distanceLabel: "2,73 mln lat świetlnych",
+      epochLabel: "Pliocen / Plejstocen (2,73 mln lat temu)",
+      file: "m33.jpg",
+      about: "Trzecia co do wielkości galaktyka naszej Grupy Lokalnej (po Andromedzie i Drodze Mlecznej). Jej otwarte ramiona spiralne obfitują w jasne, różowe obszary narodzin gwiazd – w tym gigantyczną mgławicę NGC 604.",
+      history: "Fotony wyruszyły w drogę 2,73 miliona lat temu – na granicy pliocenu i plejstocenu, w czasach australopiteków i początku wielkiego zlodowacenia półkuli północnej."
+    },
+    {
       id: "m81",
+      shortLabel: "M81 / M82",
       catalog: "Messier 81 i Messier 82",
       name: "Galaktyka Bodego i Galaktyka Cygaro",
       type: "Para oddziałujących galaktyk",
@@ -667,8 +775,38 @@
       distanceLabel: "12 mln lat świetlnych",
       epochLabel: "Miocen (12 mln lat temu)",
       file: "m81.jpg",
-      about: "Słynna para sąsiadujących galaktyk związanych grawitacyjnie. M81 (po prawej) to klasyczna galaktyka spiralna o wyraźnych ramionach, natomiast w M82 (po lewej) bliskie przejście wywołało gwałtowną falę narodzin nowych gwiazd.",
+      about: "Słynna para sąsiadujących galaktyk związanych grawitacyjnie. M81 to klasyczna galaktyka spiralna o wyraźnych ramionach, natomiast w M82 bliskie przejście wywołało gwałtowną falę narodzin nowych gwiazd.",
       history: "Fotony wyruszyły w epoce miocenu – po Ziemi wędrowały wtedy mastodonty, deinoteria i pierwsze wielkie małpy człekokształtne, a Morze Bałtyckie jeszcze nie istniało."
+    },
+    {
+      id: "triplet",
+      shortLabel: "Triplet Lwa",
+      catalog: "M65, M66 i NGC 3628",
+      name: "Triplet Lwa",
+      type: "Mała grupa galaktyk",
+      constellation: "Gwiazdozbiór Lwa",
+      location: "Poza naszą Galaktyką • Grupa Galaktyk M66",
+      distanceLy: 35000000,
+      distanceLabel: "35 mln lat świetlnych",
+      epochLabel: "Oligocen / Eocen (35 mln lat temu)",
+      file: "triplet_lwa.jpg",
+      about: "Malownicza trójka powiązanych grawitacyjnie galaktyk spiralnych: M65, M66 oraz widoczna z boku NGC 3628 (Galaktyka Hamburger) z ciemnym pasem pyłu. Wzajemne przyciąganie odkształciło ich dyski i ramiona.",
+      history: "Fotony opuściły Triplet Lwa około 35 milionów lat temu – na przełomie eocenu i oligocenu, gdy na Antarktydzie formowała się pokrywa lodowa, a ssaki osiągały ogromne rozmiary."
+    },
+    {
+      id: "markarian",
+      shortLabel: "Łańcuch Markariana",
+      catalog: "M84, M86, NGC 4435, NGC 4438 i in.",
+      name: "Łańcuch Markariana (Gromada w Pannie)",
+      type: "Łańcuch galaktyk w gromadzie",
+      constellation: "Gwiazdozbiór Panny",
+      location: "Poza naszą Galaktyką • Gromada Galaktyk w Pannie",
+      distanceLy: 55000000,
+      distanceLabel: "55 mln lat świetlnych",
+      epochLabel: "Eocen (55 mln lat temu)",
+      file: "lancuch_markariana.jpg",
+      about: "Efektowny łuk złożony z co najmniej siedmiu galaktyk (m.in. wielkich galaktyk eliptycznych M84 i M86 oraz zderzającej się pary „Oczy” – NGC 4435 i NGC 4438), poruszających się wspólnie przez serce Gromady w Pannie.",
+      history: "Fotony wyruszyły 55 milionów lat temu – we wczesnym eocenie, zaledwie 11 milionów lat po wyginięciu dinozaurów, gdy Ziemia przeżywała gwałtowne ocieplenie klimatu i rozkwit wczesnych ssaków."
     }
     /* [NOWE_OBIEKTY_TUTAJ] */
   ];
@@ -700,14 +838,42 @@
   const fullscreenBtn = document.getElementById("fullscreenBtn");
   const lightboxClose = document.getElementById("lightboxClose");
 
-  const logs = objects.map(o => Math.log10(o.distanceLy));
-  const minLog = Math.min(...logs);
-  const maxLog = Math.max(...logs);
+  // Pozycjonowanie z minimalnym odstępem między sąsiednimi węzłami, aby etykiety nigdy na siebie nie nachodziły
+  function computePositions(items) {
+    const logs = items.map(o => Math.log10(o.distanceLy));
+    const minLog = Math.min(...logs);
+    const maxLog = Math.max(...logs);
+    const minPercent = 4;
+    const maxPercent = 96;
+    const minGap = 6.8;
+
+    let raw = items.map(o => {
+      const norm = maxLog === minLog ? 0.5 : (Math.log10(o.distanceLy) - minLog) / (maxLog - minLog);
+      return minPercent + norm * (maxPercent - minPercent);
+    });
+
+    for (let i = 1; i < raw.length; i++) {
+      if (raw[i] - raw[i - 1] < minGap) {
+        raw[i] = raw[i - 1] + minGap;
+      }
+    }
+
+    if (raw[raw.length - 1] > maxPercent) {
+      const overflow = raw[raw.length - 1] - maxPercent;
+      raw[raw.length - 1] = maxPercent;
+      for (let i = raw.length - 2; i >= 0; i--) {
+        if (raw[i + 1] - raw[i] < minGap) {
+          raw[i] = Math.max(minPercent, raw[i + 1] - minGap);
+        }
+      }
+    }
+    return raw;
+  }
 
   function buildTimeline() {
+    const positions = computePositions(objects);
     objects.forEach((obj, idx) => {
-      const norm = maxLog === minLog ? 0.5 : (Math.log10(obj.distanceLy) - minLog) / (maxLog - minLog);
-      const percent = 6 + norm * 88;
+      const percent = positions[idx];
 
       const btn = document.createElement("button");
       btn.className = "timeline-node";
@@ -715,7 +881,7 @@
       btn.dataset.index = idx;
       btn.innerHTML = `
         <span class="dot-wrap"><span class="dot"></span></span>
-        <span class="node-label">${obj.id.toUpperCase()}</span>
+        <span class="node-label">${obj.shortLabel}</span>
         <span class="node-dist">${obj.distanceLabel}</span>
       `;
       btn.addEventListener("click", () => selectObject(idx));
@@ -729,6 +895,9 @@
 
     document.querySelectorAll(".timeline-node").forEach((node, i) => {
       node.classList.toggle("active", i === idx);
+      if (i === idx) {
+        node.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
     });
 
     objCatalog.textContent = obj.catalog;
